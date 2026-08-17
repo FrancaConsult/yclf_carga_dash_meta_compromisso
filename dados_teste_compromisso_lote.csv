@@ -1,0 +1,51 @@
+Data,Vendedor,Cliente,Valor,Produto,Status,Observação
+2024-08-16,João Silva,Cliente A,15000,Produto 1,Aberto,Acompanhando
+2024-08-16,Maria Santos,Cliente B,22000,Produto 2,Aberto,Enviado para análise
+2024-08-15,João Silva,Cliente C,18500,Produto 1,Fechado,Aprovado
+2024-08-15,Pedro Costa,Cliente A,25000,Produto 3,Aberto,Aguardando resposta
+2024-08-14,Maria Santos,Cliente D,12000,Produto 2,Fechado,Implementado
+2024-08-14,Ana Oliveira,Cliente E,35000,Produto 4,Aberto,Proposta apresentada
+2024-08-13,João Silva,Cliente F,28000,Produto 1,Fechado,Contrato assinado
+2024-08-13,Carlos Mendes,Cliente B,19500,Produto 5,Aberto,Reunião agendada
+2024-08-12,Maria Santos,Cliente G,42000,Produto 2,Aberto,Negociação em andamento
+2024-08-12,Pedro Costa,Cliente H,31000,Produto 3,Fechado,Liberado para implementação
+2024-08-11,Ana Oliveira,Cliente C,21000,Produto 4,Aberto,Documentação em andamento
+2024-08-11,João Silva,Cliente I,50000,Produto 1,Aberto,Proposta customizada
+2024-08-10,Carlos Mendes,Cliente E,16000,Produto 5,Fechado,Projeto concluído
+2024-08-10,Maria Santos,Cliente J,38000,Produto 2,Aberto,Comitê de aprovação
+2024-08-09,Pedro Costa,Cliente A,27000,Produto 3,Aberto,Segunda rodada de negociação
+2024-08-09,Ana Oliveira,Cliente K,44000,Produto 4,Fechado,Contrato iniciado
+2024-08-08,João Silva,Cliente D,33000,Produto 1,Aberto,Ajustes finais
+2024-08-08,Carlos Mendes,Cliente L,23000,Produto 5,Fechado,Fase 1 concluída
+2024-08-07,Maria Santos,Cliente B,48000,Produto 2,Aberto,Aguardando POC
+2024-08-07,Pedro Costa,Cliente M,29000,Produto 3,Aberto,Apresentação agendada
+2024-08-06,Ana Oliveira,Cliente F,19000,Produto 4,Fechado,Recursos alocados
+2024-08-06,João Silva,Cliente N,36000,Produto 1,Aberto,Escopo em revisão
+2024-08-05,Carlos Mendes,Cliente C,25000,Produto 5,Aberto,Timeline confirmada
+2024-08-05,Maria Santos,Cliente O,41000,Produto 2,Fechado,Go-live preparado
+2024-08-04,Pedro Costa,Cliente G,32000,Produto 3,Aberto,Integração em progresso
+2024-08-04,Ana Oliveira,Cliente H,26000,Produto 4,Fechado,Testes concluídos
+2024-08-03,João Silva,Cliente P,45000,Produto 1,Aberto,Reunião executiva
+2024-08-03,Carlos Mendes,Cliente I,20000,Produto 5,Aberto,SLA negociado
+2024-08-02,Maria Santos,Cliente J,37000,Produto 2,Aberto,Trade-off em análise
+2024-08-02,Pedro Costa,Cliente E,24000,Produto 3,Fechado,Pagamento processado
+2024-08-01,Ana Oliveira,Cliente Q,40000,Produto 4,Aberto,Kick-off meeting
+2024-08-01,João Silva,Cliente R,52000,Produto 1,Aberto,Roadmap validado
+2024-07-31,Carlos Mendes,Cliente K,18000,Produto 5,Fechado,Go-live concluído
+2024-07-31,Maria Santos,Cliente L,39000,Produto 2,Aberto,Suporte iniciado
+2024-07-30,Pedro Costa,Cliente B,34000,Produto 3,Fechado,Documentação entregue
+2024-07-30,Ana Oliveira,Cliente M,28000,Produto 4,Aberto,Treinamento agendado
+2024-07-29,João Silva,Cliente S,46000,Produto 1,Aberto,Prototipagem iniciada
+2024-07-29,Carlos Mendes,Cliente N,21000,Produto 5,Aberto,RFQ revisado
+2024-07-28,Maria Santos,Cliente O,35000,Produto 2,Fechado,Faturamento autorizado
+2024-07-28,Pedro Costa,Cliente C,31000,Produto 3,Aberto,Testes UAT
+2024-07-27,Ana Oliveira,Cliente T,44000,Produto 4,Aberto,Configuração finalizada
+2024-07-27,João Silva,Cliente U,48000,Produto 1,Fechado,Implementação bem-sucedida
+2024-07-26,Carlos Mendes,Cliente D,17000,Produto 5,Aberto,Consultoria iniciada
+2024-07-26,Maria Santos,Cliente V,40000,Produto 2,Aberto,Análise de requisitos
+2024-07-25,Pedro Costa,Cliente W,38000,Produto 3,Fechado,Projeto aceito
+2024-07-25,Ana Oliveira,Cliente E,25000,Produto 4,Aberto,Infraestrutura provisioning
+2024-07-24,João Silva,Cliente X,55000,Produto 1,Aberto,Arquitetura aprovada
+2024-07-24,Carlos Mendes,Cliente Y,22000,Produto 5,Fechado,Centro de custo aberto
+2024-07-23,Maria Santos,Cliente Z,43000,Produto 2,Aberto,Relacionamento manager designado
+2024-07-23,Pedro Costa,Cliente AA,30000,Produto 3,Aberto,Agendamento confirmado

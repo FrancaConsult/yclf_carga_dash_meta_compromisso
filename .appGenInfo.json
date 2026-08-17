@@ -1,0 +1,24 @@
+{
+  "generationParameters": {
+    "generationDate": "Sun Aug 16 2026 15:50:30 GMT-0300 (Horário Padrão de Brasília)",
+    "generatorPlatform": "CLI",
+    "serviceType": "None",
+    "metadataFilename": "",
+    "serviceUrl": "N/A",
+    "appName": "yclf-carga-meta-compromisso",
+    "appTitle": "Carga de Meta x Compromisso",
+    "appDescription": "Aplicativo para gerenciar Metas anuais (mensalizadas) e Compromissos de vendas diários com suporte a importação Excel e clipboard",
+    "appNamespace": "",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.136.7",
+    "enableCodeAssist": false,
+    "enableEslint": false,
+    "enableTypeScript": false,
+    "showMockDataInfo": false,
+    "generatorVersion": "1.20.0",
+    "template": "Basic",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [],
+    "launchText": "To launch the generated application, run the following from the generated application root folder:\n\n```\n    npm start\n```"
+  }
+}

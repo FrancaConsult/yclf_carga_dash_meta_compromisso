@@ -1,0 +1,228 @@
+﻿<mvc:View
+	controllerName="yclfcargametacompromisso.controller.MetaView"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:smartvariants="sap.ui.comp.smartvariants"
+	xmlns:f="sap.f"
+	displayBlock="true">
+	<f:DynamicPage
+		id="metaDynamicPage"
+		headerExpanded="true"
+		toggleHeaderOnTitleClick="false"
+		fitContent="false"
+		backgroundDesign="Solid"
+		class="sapUiWhiteBG">
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:heading>
+					<Title text="{i18n>appTitle}" />
+				</f:heading>
+			</f:DynamicPageTitle>
+		</f:title>
+		<f:header>
+			<f:DynamicPageHeader pinnable="true">
+		<smartvariants:SmartVariantManagement
+			id="orcamentoSmartVariantManagement"
+			persistencyKey="OrcamentoSmartVariantManagement"
+			standardItemText="{i18n>standardVariant}"
+			showExecuteOnSelection="false"
+			showShare="false" />
+		<fb:FilterBar
+			id="orcamentoFilterBar"
+			persistencyKey="OrcamentoFilterBar"
+			smartVariant="orcamentoSmartVariantManagement"
+			showRestoreOnFB="true"
+			useToolbar="false"
+			showClearOnFB="true"
+			showFilterConfiguration="true"
+			showGoOnFB="true"
+			filterBarExpanded="true"
+			search=".onFilterChange"
+			clear=".onClearFilters">
+			<fb:filterGroupItems>
+				<fb:FilterGroupItem
+					name="DATA"
+					label="{i18n>dateLabel}"
+					groupName="Basic"
+					partOfCurrentVariant="true"
+					visibleInFilterBar="true">
+					<fb:control>
+						<DatePicker
+							value="{metaView>/filterDate}"
+							valueFormat="yyyy-MM-dd"
+							displayFormat="dd/MM/yyyy"
+							change=".onFilterChange"
+							width="12rem"
+							placeholder="{i18n>allPlaceholder}" />
+					</fb:control>
+				</fb:FilterGroupItem>
+				<fb:FilterGroupItem
+					name="KDGRP"
+					label="{i18n>customerGroupFilterLabel}"
+					groupName="Basic"
+					partOfCurrentVariant="true"
+					visibleInFilterBar="true">
+					<fb:control>
+						<Input
+							value="{metaView>/filterCustomerGroup}"
+							change=".onFilterChange"
+							width="16rem"
+							showValueHelp="true"
+							valueHelpRequest=".onCustomerGroupValueHelp"
+							placeholder="{i18n>allPlaceholder}" />
+					</fb:control>
+				</fb:FilterGroupItem>
+				<fb:FilterGroupItem
+					name="VKGRP"
+					label="{i18n>salesOfficeFilterLabel}"
+					groupName="Basic"
+					partOfCurrentVariant="true"
+					visibleInFilterBar="true">
+					<fb:control>
+						<Input
+							value="{metaView>/filterSalesOffice}"
+							change=".onFilterChange"
+							width="16rem"
+							showValueHelp="true"
+							valueHelpRequest=".onSalesOfficeValueHelp"
+							placeholder="{i18n>allPlaceholder}" />
+					</fb:control>
+				</fb:FilterGroupItem>
+				<fb:FilterGroupItem
+					name="KONDM"
+					label="{i18n>materialPriceGroupFilterLabel}"
+					groupName="Basic"
+					partOfCurrentVariant="true"
+					visibleInFilterBar="true">
+					<fb:control>
+						<Input
+							value="{metaView>/filterMaterialPriceGroup}"
+							change=".onFilterChange"
+							width="16rem"
+							showValueHelp="true"
+							valueHelpRequest=".onMaterialPriceGroupValueHelp"
+							placeholder="{i18n>allPlaceholder}" />
+					</fb:control>
+				</fb:FilterGroupItem>
+			</fb:filterGroupItems>
+		</fb:FilterBar>
+			</f:DynamicPageHeader>
+		</f:header>
+		<f:content>
+			<VBox
+				fitContainer="false"
+				width="100%"
+				class="sapUiResponsiveContentPadding sapUiSmallMarginBeginEnd sapUiWhiteBG">
+		<IconTabHeader
+			selectedKey="meta"
+			select=".onListReportTabSelect"
+			backgroundDesign="Solid"
+			class="sapUiSmallMarginTop sapUiWhiteBG">
+			<items>
+				<IconTabFilter
+					key="meta"
+					icon="sap-icon://goal"
+					text="{i18n>metaTab}"
+					tooltip="{i18n>metaTab}" />
+				<IconTabFilter
+					key="compromisso"
+					icon="sap-icon://task"
+					text="{i18n>compromissoTab}"
+					tooltip="{i18n>compromissoTab}" />
+			</items>
+		</IconTabHeader>
+			<Table
+				id="metaTable"
+				class="sapUiSmallMarginTop"
+				width="100%"
+				mode="MultiSelect"
+				items="{
+					path: '/meta',
+					sorter: {path: 'dataReferencia', descending: false}
+				}"
+				showSeparators="Inner">
+			<headerToolbar>
+				<OverflowToolbar>
+					<Title text="{i18n>metaTitle}" />
+					<ToolbarSpacer />
+					<ObjectStatus text="{i18n>totalLabel}: {metaView>/totalValue}" state="None" />
+					<Button
+						icon="sap-icon://download"
+						press=".onExportClick"
+						type="Transparent"
+						tooltip="{i18n>exportTooltip}" />
+					<Button
+						icon="sap-icon://upload"
+						press=".onImportClick"
+						type="Transparent"
+						tooltip="{i18n>importTooltip}" />
+					<Button
+						icon="sap-icon://add"
+						press=".onAddMeta"
+						type="Emphasized"
+						tooltip="{i18n>addButton}" />
+					<Button
+						icon="sap-icon://delete"
+						press=".onDeleteMeta"
+						type="Negative"
+						tooltip="{i18n>deleteButton}" />
+					<Button
+						icon="sap-icon://copy"
+						press=".onCopyData"
+						type="Transparent"
+						tooltip="{i18n>copyButton}" />
+					<Button
+						icon="sap-icon://paste"
+						press=".onPasteData"
+						type="Transparent"
+						tooltip="{i18n>pasteButton}" />
+				</OverflowToolbar>
+			</headerToolbar>
+			<columns>
+				<Column width="8em">
+					<Text text="{i18n>segmentLabel}" />
+				</Column>
+				<Column width="18em">
+					<Text text="{i18n>descriptionLabel}" />
+				</Column>
+				<Column width="6em">
+					<Text text="{i18n>monthReferenceLabel}" />
+				</Column>
+				<Column width="6em">
+					<Text text="{i18n>yearReferenceLabel}" />
+				</Column>
+				<Column width="12em">
+					<Text text="{i18n>budgetValueLabel}" />
+				</Column>
+			</columns>
+			<items>
+				<ColumnListItem>
+					<cells>
+						<Input value="{codSegmento}" change=".onMetaChange" />
+						<Input value="{segmento}" editable="false" />
+						<MaskInput
+							value="{mes}"
+							mask="99"
+							change=".onMetaChange" />
+						<MaskInput
+							value="{ano}"
+							mask="9999"
+							change=".onMetaChange" />
+						<Input value="{meta}" type="Number" change=".onMetaChange" />
+					</cells>
+				</ColumnListItem>
+			</items>
+			<infoToolbar>
+				<Toolbar>
+					<Label text="{path: '/meta', formatter: '.formatRecordCount'}" />
+					<ToolbarSpacer />
+					<Label text="{i18n>totalValueLabel}: {metaView>/totalValue}" />
+				</Toolbar>
+			</infoToolbar>
+			</Table>
+			</VBox>
+		</f:content>
+	</f:DynamicPage>
+</mvc:View>

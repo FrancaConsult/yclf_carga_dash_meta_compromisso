@@ -1,0 +1,251 @@
+﻿<mvc:View
+	controllerName="yclfcargametacompromisso.controller.CompromissoView"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:smartvariants="sap.ui.comp.smartvariants"
+	xmlns:f="sap.f"
+	displayBlock="true">
+	<f:DynamicPage
+		id="compromissoDynamicPage"
+		headerExpanded="true"
+		toggleHeaderOnTitleClick="false"
+		fitContent="false"
+		backgroundDesign="Solid"
+		class="sapUiWhiteBG">
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:heading>
+					<Title text="{i18n>appTitle}" />
+				</f:heading>
+			</f:DynamicPageTitle>
+		</f:title>
+		<f:header>
+			<f:DynamicPageHeader pinnable="true">
+		<smartvariants:SmartVariantManagement
+			id="compromissoSmartVariantManagement"
+			persistencyKey="CompromissoSmartVariantManagement"
+			standardItemText="{i18n>standardVariant}"
+			showExecuteOnSelection="false"
+			showShare="false" />
+		<fb:FilterBar
+			id="compromissoFilterBar"
+			persistencyKey="CompromissoFilterBar"
+			smartVariant="compromissoSmartVariantManagement"
+			showRestoreOnFB="true"
+			useToolbar="false"
+			showClearOnFB="true"
+			showFilterConfiguration="true"
+			showGoOnFB="true"
+			filterBarExpanded="true"
+			search=".onFilterChange"
+			clear=".onClearFilters">
+			<fb:filterGroupItems>
+				<fb:FilterGroupItem
+					name="DATA"
+					label="{i18n>dateLabel}"
+					groupName="Basic"
+					partOfCurrentVariant="true"
+					visibleInFilterBar="true">
+					<fb:control>
+						<DatePicker
+							value="{compromissoView>/filterDate}"
+							valueFormat="yyyy-MM-dd"
+							displayFormat="dd/MM/yyyy"
+							change=".onFilterChange"
+							width="12rem"
+							placeholder="{i18n>allPlaceholder}" />
+					</fb:control>
+				</fb:FilterGroupItem>
+				<fb:FilterGroupItem
+					name="KDGRP"
+					label="{i18n>customerGroupFilterLabel}"
+					groupName="Basic"
+					partOfCurrentVariant="true"
+					visibleInFilterBar="true">
+					<fb:control>
+						<Input
+							value="{compromissoView>/filterCustomerGroup}"
+							change=".onFilterChange"
+							width="16rem"
+							showValueHelp="true"
+							valueHelpRequest=".onCustomerGroupValueHelp"
+							placeholder="{i18n>allPlaceholder}" />
+					</fb:control>
+				</fb:FilterGroupItem>
+				<fb:FilterGroupItem
+					name="VKGRP"
+					label="{i18n>salesOfficeFilterLabel}"
+					groupName="Basic"
+					partOfCurrentVariant="true"
+					visibleInFilterBar="true">
+					<fb:control>
+						<Input
+							value="{compromissoView>/filterSalesOffice}"
+							change=".onFilterChange"
+							width="16rem"
+							showValueHelp="true"
+							valueHelpRequest=".onSalesOfficeValueHelp"
+							placeholder="{i18n>allPlaceholder}" />
+					</fb:control>
+				</fb:FilterGroupItem>
+				<fb:FilterGroupItem
+					name="KONDM"
+					label="{i18n>materialPriceGroupFilterLabel}"
+					groupName="Basic"
+					partOfCurrentVariant="true"
+					visibleInFilterBar="true">
+					<fb:control>
+						<Input
+							value="{compromissoView>/filterMaterialPriceGroup}"
+							change=".onFilterChange"
+							width="16rem"
+							showValueHelp="true"
+							valueHelpRequest=".onMaterialPriceGroupValueHelp"
+							placeholder="{i18n>allPlaceholder}" />
+					</fb:control>
+				</fb:FilterGroupItem>
+			</fb:filterGroupItems>
+		</fb:FilterBar>
+			</f:DynamicPageHeader>
+		</f:header>
+		<f:content>
+			<VBox
+				fitContainer="false"
+				width="100%"
+				class="sapUiResponsiveContentPadding sapUiSmallMarginBeginEnd sapUiWhiteBG">
+		<IconTabHeader
+			selectedKey="compromisso"
+			select=".onListReportTabSelect"
+			backgroundDesign="Solid"
+			class="sapUiSmallMarginTop sapUiWhiteBG">
+			<items>
+				<IconTabFilter
+					key="meta"
+					icon="sap-icon://goal"
+					text="{i18n>metaTab}"
+					tooltip="{i18n>metaTab}" />
+				<IconTabFilter
+					key="compromisso"
+					icon="sap-icon://task"
+					text="{i18n>compromissoTab}"
+					tooltip="{i18n>compromissoTab}" />
+			</items>
+		</IconTabHeader>
+		<ScrollContainer
+			width="100%"
+			horizontal="true"
+			vertical="false"
+			focusable="false"
+			class="sapUiSmallMarginBeginEnd sapUiWhiteBG">
+			<Table
+				id="compromissoTable"
+				class="sapUiSmallMarginTop"
+				width="100%"
+				mode="MultiSelect"
+				items="{
+					path: '/compromisso',
+					sorter: {path: 'dataReferencia', descending: true}
+				}"
+				showSeparators="Inner">
+			<headerToolbar>
+				<OverflowToolbar>
+					<Title text="{i18n>compromissoTitle}" />
+					<ToolbarSpacer />
+					<ObjectStatus text="{i18n>totalLabel}: {compromissoView>/totalValue}" state="None" />
+					<Button
+						icon="sap-icon://download"
+						press=".onExportClick"
+						type="Transparent"
+						tooltip="{i18n>exportTooltip}" />
+					<Button
+						icon="sap-icon://upload"
+						press=".onImportClick"
+						type="Transparent"
+						tooltip="{i18n>importTooltip}" />
+					<Button
+						icon="sap-icon://add"
+						press=".onAddCompromisso"
+						type="Emphasized"
+						tooltip="{i18n>addButton}" />
+					<Button
+						icon="sap-icon://delete"
+						press=".onDeleteCompromisso"
+						type="Negative"
+						tooltip="{i18n>deleteButton}" />
+					<Button
+						icon="sap-icon://copy"
+						press=".onCopyData"
+						type="Transparent"
+						tooltip="{i18n>copyButton}" />
+					<Button
+						icon="sap-icon://paste"
+						press=".onPasteData"
+						type="Transparent"
+						tooltip="{i18n>pasteButton}" />
+				</OverflowToolbar>
+			</headerToolbar>
+			<columns>
+				<Column width="7em">
+					<Text text="{i18n>segmentLabel}" />
+				</Column>
+				<Column width="12em">
+					<Text text="{i18n>descriptionLabel}" />
+				</Column>
+				<Column width="8em">
+					<Text text="{i18n>consultoriaLabel}" />
+				</Column>
+				<Column width="14em">
+					<Text text="{i18n>descriptionLabel}" />
+				</Column>
+				<Column width="8em">
+					<Text text="{i18n>familyLabel}" />
+				</Column>
+				<Column width="12em">
+					<Text text="{i18n>descriptionLabel}" />
+				</Column>
+				<Column width="10em">
+					<Text text="{i18n>commitmentQuantityLabel}" />
+				</Column>
+				<Column width="6em">
+					<Text text="{i18n>monthReferenceLabel}" />
+				</Column>
+				<Column width="6em">
+					<Text text="{i18n>yearReferenceLabel}" />
+				</Column>
+			</columns>
+			<items>
+				<ColumnListItem>
+					<cells>
+						<Input value="{codSegmento}" change=".onCompromissoChange" />
+						<Input value="{segmento}" editable="false" />
+						<Input
+							value="{codConsultoria}"
+							change=".onCompromissoChange"
+							showValueHelp="true"
+							valueHelpRequest=".onConsultoriaValueHelp" />
+						<Input
+							value="{consultoria}"
+							editable="false" />
+						<Input value="{codFamilia}" change=".onCompromissoChange" />
+						<Input value="{familia}" editable="false" />
+						<Input value="{quantidadeCompromisso}" type="Number" change=".onCompromissoChange" />
+						<Input value="{mes}" change=".onCompromissoChange" />
+						<Input value="{ano}" change=".onCompromissoChange" />
+					</cells>
+				</ColumnListItem>
+			</items>
+			<infoToolbar>
+				<Toolbar>
+					<Label text="{path: '/compromisso', formatter: '.formatRecordCount'}" />
+					<ToolbarSpacer />
+					<Label text="{i18n>totalValueLabel}: {compromissoView>/totalValue}" />
+				</Toolbar>
+			</infoToolbar>
+			</Table>
+		</ScrollContainer>
+			</VBox>
+		</f:content>
+	</f:DynamicPage>
+</mvc:View>

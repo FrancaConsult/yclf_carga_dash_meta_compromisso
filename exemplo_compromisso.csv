@@ -1,0 +1,6 @@
+Data,Vendedor,Cliente,Valor,Produto,Status,Observação
+2024-08-16,João Silva,Cliente A,15000,Produto 1,Aberto,Acompanhando
+2024-08-16,Maria Santos,Cliente B,22000,Produto 2,Aberto,Enviado para análise
+2024-08-15,João Silva,Cliente C,18500,Produto 1,Fechado,Aprovado
+2024-08-15,Pedro Costa,Cliente A,25000,Produto 3,Aberto,Aguardando resposta
+2024-08-14,Maria Santos,Cliente D,12000,Produto 2,Fechado,Implementado
