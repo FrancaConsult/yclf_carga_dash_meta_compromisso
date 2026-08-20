@@ -56,6 +56,7 @@ sap.ui.define([
       const oModel = new JSONModel({
         totalValue: 0,
         compromissoCount: 0,
+        selectedCompromissoType: this._getCompromissoTypeFromSelectedTab(),
         filterDate: "",
         filterCustomerGroup: "",
         filterSalesOffice: "",
@@ -70,6 +71,7 @@ sap.ui.define([
       this._bindLocalProperties();
 
       setTimeout(() => {
+        this._syncSelectedCompromissoAlias();
         this._syncValueHelps();
         this._updateTotal();
       }, 100);
@@ -207,7 +209,20 @@ sap.ui.define([
 
       if (oMainModel) {
         oMainModel.attachPropertyChange((oEvent) => {
-          if (["/compromisso", "/consultoriaHelp"].indexOf(oEvent.getPath()) > -1) {
+          if (oEvent.getPath() === "/selectedTab") {
+            const sSelectedTab = oEvent.getParameter("value");
+
+            if (sSelectedTab === "compromisso" || sSelectedTab === "compromissoMetaQtd") {
+              this.getView().getModel("compromissoView").setProperty(
+                "/selectedCompromissoType",
+                sSelectedTab === "compromissoMetaQtd" ? "META_QTD" : "DIARIO"
+              );
+              this._syncSelectedCompromissoAlias();
+              this.onFilterChange(true);
+            }
+          }
+
+          if (["/compromisso", "/compromissoDiario", "/compromissoMetaQtd", "/consultoriaHelp"].indexOf(oEvent.getPath()) > -1) {
             this._syncValueHelps();
             this._updateTotal();
           }
@@ -216,7 +231,7 @@ sap.ui.define([
     },
 
     _syncValueHelps() {
-      const aCompromisso = this.getView().getModel().getProperty("/compromisso") || [];
+      const aCompromisso = this._getAllCompromissoData();
       const oViewModel = this.getView().getModel("compromissoView");
 
       oViewModel.setProperty("/customerGroupHelp", this._mergeUniqueHelp(
@@ -302,6 +317,53 @@ sap.ui.define([
         { key: "28", text: "ARMAS TAURUS" },
         { key: "G6", text: "ARMAS CZ" }
       ];
+    },
+
+    _getAllCompromissoData() {
+      const oModel = this.getView().getModel();
+
+      if (!oModel) {
+        return [];
+      }
+
+      return [
+        ...(oModel.getProperty("/compromissoDiario") || []),
+        ...(oModel.getProperty("/compromissoMetaQtd") || [])
+      ];
+    },
+
+    _getSelectedCompromissoPath() {
+      const sType = this.getView().getModel("compromissoView").getProperty("/selectedCompromissoType");
+
+      return sType === "META_QTD" ? "/compromissoMetaQtd" : "/compromissoDiario";
+    },
+
+    _getCompromissoTypeFromSelectedTab() {
+      const oModel = this.getView().getModel();
+      const sSelectedTab = oModel && oModel.getProperty("/selectedTab");
+
+      return sSelectedTab === "compromissoMetaQtd" ? "META_QTD" : "DIARIO";
+    },
+
+    _syncSelectedCompromissoAlias() {
+      const oModel = this.getView().getModel();
+
+      if (!oModel) {
+        return;
+      }
+
+      oModel.setProperty("/compromisso", oModel.getProperty(this._getSelectedCompromissoPath()) || []);
+    },
+
+    _setSelectedCompromissoData(aCompromisso) {
+      const oModel = this.getView().getModel();
+
+      if (!oModel) {
+        return;
+      }
+
+      oModel.setProperty(this._getSelectedCompromissoPath(), aCompromisso);
+      oModel.setProperty("/compromisso", aCompromisso);
     },
 
     _updateTotal() {
@@ -483,7 +545,21 @@ sap.ui.define([
     },
 
     onListReportTabSelect(oEvent) {
-      this.getView().getModel().setProperty("/selectedTab", oEvent.getParameter("key"));
+      const sKey = oEvent.getParameter("key");
+
+      this.getView().getModel().setProperty("/selectedTab", sKey);
+
+      if (sKey === "compromisso" || sKey === "compromissoMetaQtd") {
+        this.getView().getModel("compromissoView").setProperty(
+          "/selectedCompromissoType",
+          sKey === "compromissoMetaQtd" ? "META_QTD" : "DIARIO"
+        );
+        this._syncSelectedCompromissoAlias();
+        this.byId("compromissoTable").clearSelection();
+        this.onFilterChange(true);
+        this._syncValueHelps();
+        this._updateTotal();
+      }
     },
 
     onExportClick() {
@@ -579,7 +655,7 @@ sap.ui.define([
           }));
         });
 
-        this.getView().getModel().setProperty("/compromisso", aCompromisso);
+        this._setSelectedCompromissoData(aCompromisso);
         this._syncValueHelps();
         this._updateTotal();
         MessageToast.show(this._getText("compromissoImportSuccess", [aLines.length - 1]));
@@ -601,7 +677,7 @@ sap.ui.define([
       });
 
       aCompromisso.push(oNewCompromisso);
-      oModel.setProperty("/compromisso", aCompromisso);
+      this._setSelectedCompromissoData(aCompromisso);
       this._syncValueHelps();
       this._updateTotal();
       MessageToast.show(this._getText("compromissoAdded"));
@@ -610,6 +686,7 @@ sap.ui.define([
     _createCompromissoItem(iId, oData) {
       return {
         id: String(iId),
+        tipoCompromisso: this.getView().getModel("compromissoView").getProperty("/selectedCompromissoType"),
         idCompromisso: oData.idCompromisso || "",
         codSegmento: oData.codSegmento || "",
         segmento: oData.segmento || "",
@@ -644,7 +721,7 @@ sap.ui.define([
               return !aSelectedItems.some((oSelectedItem) => Number(oSelectedItem.getBindingContext().getPath().split("/").pop()) === iIndex);
             });
 
-            oModel.setProperty("/compromisso", aCompromisso);
+            this._setSelectedCompromissoData(aCompromisso);
             oTable.clearSelection();
             this._syncValueHelps();
             this._updateTotal();
@@ -720,7 +797,7 @@ sap.ui.define([
           }));
         });
 
-        oModel.setProperty("/compromisso", aData);
+        this._setSelectedCompromissoData(aData);
         this._syncValueHelps();
         this._updateTotal();
         MessageToast.show(this._getText("pasteSuccess", [aLines.length]));
@@ -738,6 +815,7 @@ sap.ui.define([
         this._syncLineTechnicalFields(oContext);
       }
 
+      this._setSelectedCompromissoData(this.getView().getModel().getProperty("/compromisso") || []);
       this._syncValueHelps();
       this._updateTotal();
     },

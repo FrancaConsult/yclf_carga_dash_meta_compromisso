@@ -34,7 +34,7 @@
 						</mvc:XMLView>
 						<mvc:XMLView
 							height="100%"
-							visible="{= ${/selectedTab} === 'compromisso'}"
+							visible="{= ${/selectedTab} === 'compromisso' || ${/selectedTab} === 'compromissoMetaQtd'}"
 							viewName="yclfcargametacompromisso.view.CompromissoView">
 							<mvc:layoutData>
 								<FlexItemData

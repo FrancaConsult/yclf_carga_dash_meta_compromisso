@@ -116,7 +116,7 @@
 				width="100%"
 				class="sapUiResponsiveContentPadding sapUiSmallMarginBeginEnd sapUiWhiteBG">
 		<IconTabHeader
-			selectedKey="compromisso"
+			selectedKey="{/selectedTab}"
 			select=".onListReportTabSelect"
 			backgroundDesign="Solid"
 			class="sapUiSmallMarginTop sapUiWhiteBG">
@@ -131,6 +131,11 @@
 					icon="sap-icon://task"
 					text="{i18n>compromissoTab}"
 					tooltip="{i18n>compromissoTab}" />
+				<IconTabFilter
+					key="compromissoMetaQtd"
+					icon="sap-icon://product"
+					text="{i18n>compromissoMetaQtdTab}"
+					tooltip="{i18n>compromissoMetaQtdTab}" />
 			</items>
 		</IconTabHeader>
 		<ScrollContainer

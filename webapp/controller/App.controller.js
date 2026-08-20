@@ -36,6 +36,8 @@ sap.ui.define([
         selectedTab: "meta",
         meta: [],
         compromisso: [],
+        compromissoDiario: [],
+        compromissoMetaQtd: [],
         consultoriaHelp: []
       });
 
@@ -103,7 +105,17 @@ sap.ui.define([
         })
         .then((oData) => {
           if (oData && oData.compromisso) {
-            oModel.setProperty("/compromisso", oData.compromisso.map(this._normalizeCompromisso, this));
+            const aCompromisso = oData.compromisso.map(this._normalizeCompromisso, this);
+
+            oModel.setProperty("/compromissoDiario", aCompromisso.map((oItem) => ({
+              ...oItem,
+              tipoCompromisso: "DIARIO"
+            })));
+            oModel.setProperty("/compromissoMetaQtd", aCompromisso.map((oItem) => ({
+              ...oItem,
+              tipoCompromisso: "META_QTD"
+            })));
+            oModel.setProperty("/compromisso", oModel.getProperty("/compromissoDiario"));
           } else {
             MessageToast.show(this._getText("compromissoLoadInvalid"));
           }
@@ -210,7 +222,8 @@ sap.ui.define([
 
       return {
         meta: oModel.getProperty("/meta") || [],
-        compromisso: oModel.getProperty("/compromisso") || []
+        compromissoDiario: oModel.getProperty("/compromissoDiario") || [],
+        compromissoMetaQtd: oModel.getProperty("/compromissoMetaQtd") || []
       };
     },
 
