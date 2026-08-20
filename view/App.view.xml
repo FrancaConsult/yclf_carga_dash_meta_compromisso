@@ -1,0 +1,66 @@
+<mvc:View
+	controllerName="yclfcargametacompromisso.controller.App"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	displayBlock="true">
+	<App
+		id="app"
+		class="sapUiWhiteBG">
+		<pages>
+			<Page
+				id="appPage"
+				showNavButton="false"
+				showHeader="false"
+				backgroundDesign="Solid"
+				enableScrolling="false"
+				class="sapUiWhiteBG">
+				<content>
+					<VBox
+						fitContainer="true"
+						width="100%"
+						height="100%"
+						renderType="Bare"
+						class="sapUiWhiteBG">
+						<mvc:XMLView
+							height="100%"
+							visible="{= ${/selectedTab} === 'meta'}"
+							viewName="yclfcargametacompromisso.view.MetaView">
+							<mvc:layoutData>
+								<FlexItemData
+									growFactor="1"
+									shrinkFactor="1"
+									baseSize="0" />
+							</mvc:layoutData>
+						</mvc:XMLView>
+						<mvc:XMLView
+							height="100%"
+							visible="{= ${/selectedTab} === 'compromisso' || ${/selectedTab} === 'compromissoMetaQtd'}"
+							viewName="yclfcargametacompromisso.view.CompromissoView">
+							<mvc:layoutData>
+								<FlexItemData
+									growFactor="1"
+									shrinkFactor="1"
+									baseSize="0" />
+							</mvc:layoutData>
+						</mvc:XMLView>
+					</VBox>
+				</content>
+				<footer>
+					<OverflowToolbar>
+						<ToolbarSpacer />
+						<Button
+							text="{i18n>saveButton}"
+							type="Emphasized"
+							icon="sap-icon://save"
+							press=".onSave" />
+						<Button
+							text="{i18n>cancelButton}"
+							type="Transparent"
+							icon="sap-icon://decline"
+							press=".onCancel" />
+					</OverflowToolbar>
+				</footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>
